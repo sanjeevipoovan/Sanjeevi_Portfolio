@@ -8,6 +8,7 @@ import {
   HighlightedProse,
   KineticMetricNumber,
 } from "./EditorialText";
+import HandwrittenSignature from "./HandwrittenSignature";
 
 const domainTags = ["RAG", "Agentic systems", "Voice AI", "LLM evaluation"];
 
@@ -131,9 +132,9 @@ export default function HeroSection() {
             initial={{ opacity: 0, scale: 0.985 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-            className="group relative mx-auto w-full max-w-[452px] lg:col-span-5 lg:ml-auto"
+            className="group mx-auto flex w-full max-w-[452px] flex-col justify-between gap-3 lg:col-span-5 lg:ml-auto"
           >
-            <div className="relative overflow-hidden border border-white/[0.08] bg-[#0B0B0E]">
+            <div className="relative min-h-[320px] overflow-hidden border border-white/[0.08] bg-[#0B0B0E] lg:min-h-[354px]">
               <span
                 aria-hidden="true"
                 className="pointer-events-none absolute -left-px -top-px z-30 h-6 w-6 border-l border-t border-[#E11D48]"
@@ -156,72 +157,93 @@ export default function HeroSection() {
                 className="pointer-events-none absolute inset-0 bg-[radial-gradient(72%_58%_at_50%_34%,rgba(225,29,72,0.20),transparent_72%)]"
               />
 
-              <div className="relative aspect-[10/13]">
-                <div className="absolute inset-0 flex items-center justify-center transition-transform duration-700 ease-out group-hover:scale-105">
-                  <svg
-                    viewBox="0 0 400 520"
-                    className="h-[92%] w-[92%] opacity-70"
-                    fill="none"
-                    aria-hidden="true"
-                    focusable="false"
-                  >
-                    {halo.spokes.map((d, index) => (
-                      <path
-                        key={`spoke-${index}`}
-                        d={d}
-                        stroke="rgba(228,228,231,0.13)"
-                        strokeWidth="0.7"
-                      />
-                    ))}
-                    {halo.rings.map((d, index) => (
-                      <path
-                        key={`ring-${index}`}
-                        d={d}
-                        stroke="rgba(225,29,72,0.16)"
-                        strokeWidth="0.65"
-                      />
-                    ))}
-                    {halo.plumbLines.map((d, index) => (
-                      <path
-                        key={`plumb-${index}`}
-                        d={d}
-                        stroke="rgba(251,113,133,0.22)"
-                        strokeWidth="0.6"
-                        strokeDasharray="2 4"
-                      />
-                    ))}
-                    {halo.knots.map((knot, index) => (
-                      <circle
-                        key={`knot-${index}`}
-                        cx={knot.x}
-                        cy={knot.y}
-                        r="0.9"
-                        fill="rgba(255,255,255,0.34)"
-                      />
-                    ))}
-                  </svg>
-                </div>
-
-                <img
-                  src="/portrait.webp"
-                  alt="Portrait of Sanjeevi Kumar P"
-                  width="900"
-                  height="1236"
-                  decoding="async"
-                  className="relative z-10 h-full w-full object-contain object-bottom drop-shadow-[0_24px_48px_rgba(0,0,0,0.6)]"
-                />
-
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-28 bg-gradient-to-t from-[#08080A] via-[#08080A]/80 to-transparent" />
-
-                <figcaption className="absolute inset-x-0 bottom-0 z-30 flex items-end justify-between gap-4 px-4 pb-4 font-mono text-[9px] uppercase tracking-[0.18em]">
-                  <span className="text-[#D4D4D8]">{profile.name}</span>
-                  <span className="text-right text-[#71717A]">
-                    AI Engineer
-                    <span className="mx-1.5 text-[#E11D48]">·</span>
-                    2026
-                  </span>
-                </figcaption>
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 flex items-center justify-center transition-transform duration-700 ease-out group-hover:scale-105"
+              >
+                <svg
+                  viewBox="0 0 400 520"
+                  className="h-[92%] w-[92%] opacity-70"
+                  fill="none"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  {halo.spokes.map((d, index) => (
+                    <path
+                      key={`spoke-${index}`}
+                      d={d}
+                      stroke="rgba(228,228,231,0.13)"
+                      strokeWidth="0.7"
+                    />
+                  ))}
+                  {halo.rings.map((d, index) => (
+                    <path
+                      key={`ring-${index}`}
+                      d={d}
+                      stroke="rgba(225,29,72,0.16)"
+                      strokeWidth="0.65"
+                    />
+                  ))}
+                  {halo.plumbLines.map((d, index) => (
+                    <path
+                      key={`plumb-${index}`}
+                      d={d}
+                      stroke="rgba(251,113,133,0.22)"
+                      strokeWidth="0.6"
+                      strokeDasharray="2 4"
+                    />
+                  ))}
+                  {halo.knots.map((knot, index) => (
+                    <circle
+                      key={`knot-${index}`}
+                      cx={knot.x}
+                      cy={knot.y}
+                      r="0.9"
+                      fill="rgba(255,255,255,0.34)"
+                    />
+                  ))}
+                </svg>
               </div>
+
+              <img
+                src="/portrait.webp"
+                alt="Portrait of Sanjeevi Kumar P"
+                width="900"
+                height="1236"
+                decoding="async"
+                className="relative z-10 block h-[315px] w-full object-contain object-bottom drop-shadow-[0_24px_48px_rgba(0,0,0,0.6)] sm:h-[346px] lg:h-[352px]"
+              />
+
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-28 bg-gradient-to-t from-[#08080A] via-[#08080A]/80 to-transparent" />
+
+              <figcaption className="absolute inset-x-0 bottom-0 z-30 flex items-end justify-between gap-4 px-4 pb-4 font-mono text-[9px] uppercase tracking-[0.18em]">
+                <span className="text-[#D4D4D8]">{profile.name}</span>
+                <span className="text-right text-[#71717A]">
+                  AI Engineer
+                  <span className="mx-1.5 text-[#E11D48]">·</span>
+                  2026
+                </span>
+              </figcaption>
+            </div>
+
+            <div
+              data-testid="hero-signature"
+              className="flex items-center justify-between gap-4 px-2 pt-0.5"
+            >
+              <div className="flex min-w-0 flex-1 items-center gap-2.5">
+                <span
+                  aria-hidden="true"
+                  className="h-px w-4 shrink-0 bg-[#E11D48]/75"
+                />
+                <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-400">
+                  Signed
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="h-px min-w-4 flex-1 bg-gradient-to-r from-white/[0.12] to-transparent"
+                />
+              </div>
+              <HandwrittenSignature className="h-[72px] w-auto shrink-0 sm:h-[82px] lg:h-[94px]" />
             </div>
           </motion.div>
         </div>
